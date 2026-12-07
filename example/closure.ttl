@@ -27,8 +27,6 @@
     sosa:observes <https://infra.mrc.vliz.be/ns/parameter#Latitude>,
         <https://infra.mrc.vliz.be/ns/parameter#Longitude> .
 
-<https://infra.mrc.vliz.be/ns/sensor#Septentrio> a ns1:Organization ;
-    ns1:name "Septentrio" .
 
 <https://infra.mrc.vliz.be/ns/sensor#Septentrio_AsteRx-U3> a ns1:ProductModel ;
     ns1:manufacturer <https://infra.mrc.vliz.be/ns/sensor#Septentrio> ;
