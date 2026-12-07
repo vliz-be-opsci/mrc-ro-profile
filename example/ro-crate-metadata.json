@@ -1,15 +1,23 @@
 {
   "@context": [
     "https://w3id.org/ro/crate/1.3/context",
-    "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1/context"
-
+    "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1/context",
+    {
+      "sosa": "http://www.w3.org/ns/sosa/",
+      "ObservationCollection": "sosa:ObservationCollection",
+      "System": "sosa:System",
+      "Sensor": "sosa:Sensor",
+      "Procedure": "sosa:Procedure",
+      "madeBySystem": "sosa:madeBySystem",
+      "usedProcedure": "sosa:usedProcedure"
+    }
   ],
   "@graph": [
     {
       "@id": "ro-crate-metadata.json",
       "@type": "CreativeWork",
       "about": { "@id": "./" },
-      "conformsTo": { "@id": "https://w3id.org/ro/crate/1.3" }
+      "conformsTo": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1" }
     },
     {
       "@id": "./",
@@ -17,8 +25,11 @@
       "name": "Example CTD casts, demonstration cruise",
       "description": "Example crate packaging an observation collection together with a closure graph.",
       "datePublished": "2026-10-09",
-      "license": { "@id": "https://creativecommons.org/licenses/by/4.0/" },
+      "publisher": { "@id": "https://ror.org/0496vr396" },
+      "spatialCoverage": { "@id": "#survey-area" },
+      "temporalCoverage": "2026-10-09",
       "conformsTo": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1" },
+      "license": { "@id": "https://creativecommons.org/licenses/by/4.0/" },
       "hasPart": [
         { "@id": "observations.csv" },
         { "@id": "closure.ttl" }
@@ -28,6 +39,21 @@
       ]   
     },
     {
+      "@id": "https://ror.org/0496vr396",
+      "@type": "Organization",
+      "name": "Flanders Marine Institute (VLIZ)"
+    },
+    {
+      "@id": "#survey-area",
+      "@type": "Place",
+      "geo": { "@id": "#survey-area-geometry" }
+    },
+    {
+      "@id": "#survey-area-geometry",
+      "@type": "GeoShape",
+      "box": "51.0 2.0 53.0 4.0"
+    },
+    {
       "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1",
       "@type": ["CreativeWork", "Profile"],
       "name": "VLIZ MRC RO Crate Profile",
@@ -35,19 +61,30 @@
     },
     {
       "@id": "https://infra.mrc.vliz.be/id/sensor/123",
-      "@type": "http://www.w3.org/ns/sosa/Sensor",
+      "@type": [
+        "http://www.w3.org/ns/sosa/Sensor",
+        "System"
+      ],
       "name": "CTD sensor 123"
+    },
+    {
+      "@id": "https://infra.mrc.vliz.be/id/procedure/ctd-cast-measurement",
+      "@type": "Procedure",
+      "name": "CTD cast measurement"
     },
     {
       "@id": "observations.csv",
       "@type": [
-        "File", 
+        "File",
+        "Dataset",
         "ObservationCollection"
-        ],
+      ],
       "name": "Temperature and salinity observations",
       "description": "Temperature and salinity observations made by a single sensor.",
       "encodingFormat": "text/csv",
-      "madeBySensor": { "@id": "https://infra.mrc.vliz.be/sensor/123" }
+      "conformsTo": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1" },
+      "madeBySystem": { "@id": "https://infra.mrc.vliz.be/id/sensor/123" },
+      "usedProcedure": { "@id": "https://infra.mrc.vliz.be/id/procedure/ctd-cast-measurement" }
     },
     {
       "@id": "closure.ttl",
@@ -56,16 +93,16 @@
         "RdfDataset"
       ],
       "name": "Closure graph",
-      "description": "Description of the resources of https://infra.mrc.vliz.be/ used in this crate.",
-      "additionalType": { "@id": "https://infra.mrc.vliz.be/profile/vocab#ClosureGraph" },
+      "description": "Definitions of the https://infra.mrc.vliz.be/ sensors, procedures, and parameters referenced in this crate.",
+      "additionalType": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#ClosureGraph" },
       "encodingFormat": "text/turtle"
     },
     {
       "@id": "#hasClosureGraph",
       "@type": "ResourceDescriptor",
-      "hasRole": { "@id": "https://infra.mrc.vliz.be/ns/profile#closureGraph" },
+      "hasRole": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile#ClosureGraph" },
       "hasArtifact": { "@id": "closure.ttl" },
-      "description": "Closure graph of all the resources in the https://infra.mrc.vliz.be/ namespace referred to in this crate."
+      "description": "Closure graph of the https://infra.mrc.vliz.be/ sensors, procedures, and parameters referred to in this crate."
     }
   ]
 }

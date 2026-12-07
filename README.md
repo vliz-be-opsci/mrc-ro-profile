@@ -1,7 +1,7 @@
 # VLIZ MRC RO-Crate Profile — Specification
 
 - **Profile URI:** `https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1`
-- **Profile of**: [MRC Ro-Crate](https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1)
+- **Profile of**: [RO-Crate 1.3](https://w3id.org/ro/crate/1.3)
 - **Version:** 0.1
 - **Status:** Draft
 - **Author:** Flanders Marine Institute (VLIZ), Marine Robotics Center
@@ -19,13 +19,12 @@ This document distinguishes two things that are easy to confuse:
 
 ## 2. Resources of the profile
 
-The Profile Crate gathers the following resources. Each is declared with a `ResourceDescriptor` using the roles of the [Profiles Vocabulary](https://www.w3.org/TR/dx-prof/#resource-roles-vocab).
+The Profile Crate gathers the following resources. Each is declared with a `ResourceDescriptor` using the roles of the [Profiles Vocabulary](https://www.w3.org/TR/dx-prof/#resource-roles-vocab). The human-readable specification is maintained in this `README.md` and published as `index.html`.
 
 | Resource | Role | Purpose |
 |---|---|---|
-| `SPEC.md` (this document) | `specification` | Normative human-readable description of the profile. |
-| `mrco.shacl.ttl` | `constraints` | SHACL shapes. Every conforming crate MUST validate against them (see 3.3). |
-| `mrco.profile.vocab.ttl` | `vocabulary` | Vocabulary introduced by the profile itself, including the class `ClosureGraph` (see 3.4). |
+| `crate.shacl.ttl` | `constraints` | SHACL shapes. Every conforming crate MUST validate against them (see 3.3). |
+| `mrco.profile.vocab.ttl` | `vocabulary` | Vocabulary introduced by the profile itself, including the resource role `ClosureGraph` (see 3.4). |
 
 
 ## 3. Requirements on conforming crates
@@ -63,12 +62,12 @@ A conforming crate MAY include a snapshot copy of this Profile Crate and indicat
 
 ### 3.3 Constraints
 
-The metadata of a conforming crate MUST validate against the SHACL shapes in `mrco.shacl.ttl`. These shapes are the normative statement of which types and properties are required, recommended or allowed in the crate's metadata. Where this document and the shapes disagree, the shapes take precedence for the properties they cover. Metadata MAY not be limited to the contents of the ` ro-crate-metadata.json` a the root of the crate.
+The metadata of a conforming crate MUST validate against the SHACL shapes in `crate.shacl.ttl`. These shapes are the normative statement of which types and properties are required, recommended or allowed in the crate's metadata. Where this document and the shapes disagree, the shapes take precedence for the properties they cover. The metadata being validated MAY include information beyond the contents of the root `ro-crate-metadata.json` file.
 
 
 ### 3.4 Closure graph (optional)
 
-A *closure graph* is an RDF file that describes the resources of the namespace `https://infra.mrc.vliz.be/` that are used in the crate, such as the sensors and platforms used to make the observations in the dataset, so that the crate can be understood without resolving those identifiers online.
+A *closure graph* is an RDF file that describes the resources of the namespace `https://infra.mrc.vliz.be/` that are used in the crate, such as sensors, procedures, and parameters used to make or describe the observations in the dataset, so that the crate can be understood without resolving those identifiers online.
 
 **Presence.**
 
@@ -79,7 +78,7 @@ A *closure graph* is an RDF file that describes the resources of the namespace `
 **Identification.** If present, the closure graph:
 
 - MUST be a data entity of type `File` that is referenced from the Root Data Entity using `hasPart`.
-- MUST declare `additionalType` with the value `mrcp:ClosureGraph` (full URI: see the profile vocabulary).
+- MUST declare `additionalType` with the value `https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#ClosureGraph` (the `ClosureGraph` resource role in the profile vocabulary).
 - MUST declare `encodingFormat` for an RDF serialization, for example `text/turtle`.
 
 ```json
@@ -91,7 +90,7 @@ A *closure graph* is an RDF file that describes the resources of the namespace `
   "@id": "closure.ttl",
   "@type": "File",
   "name": "Closure graph",
-  "additionalType": { "@id": "https://infra.mrc.vliz.be/profile/vocab#ClosureGraph" },
+  "additionalType": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#ClosureGraph" },
   "encodingFormat": "text/turtle"
 }
 ```
@@ -99,13 +98,14 @@ A *closure graph* is an RDF file that describes the resources of the namespace `
 **Content.** If present, the closure graph:
 
 - SHOULD describe every resource of the namespace `https://infra.mrc.vliz.be/` that is referenced by the crate.
-- SHOULD validate against the shapes in `mrco.shacl.ttl`.
+- SHOULD define the infra-namespaced sensors, procedures, and parameters referenced by the crate.
+- SHOULD validate against the shapes in `crate.shacl.ttl`.
 
 **Consumers.** A consumer that finds a closure graph SHOULD prefer it over online resolution of the identifiers it covers. It MAY fall back to online resolution for identifiers not covered.
 
 ### 3.5 Observation Collection
 
-Each `http://schema.org/Dataset` and `http://schema.org/File` in a conforming crate MAY be additionally typed as a `http://www.w3.org/ns/sosa/ObservationCollection`. Each such `http://schema.org/Dataset` or `http://schema.org/File` MUST then also list at least one `http://www.w3.org/ns/sosa/Sensor` using the `http://www.w3.org/ns/sosa/madeBySensor` property on the ObservationCollection.
+A `sosa:ObservationCollection` is an optional additional type for a `schema:Dataset` or `schema:MediaObject`. If a resource is typed as a `sosa:ObservationCollection`, it MUST also be typed as a `schema:Dataset` or `schema:MediaObject`, MUST declare conformance to a `prof:Profile`, and MUST have at least one `sosa:madeBySystem` value whose target is a `sosa:System`. Any `sosa:usedProcedure` value on the collection MUST target a `sosa:Procedure`.
 
 ## 4. Summary of obligations
 
@@ -113,13 +113,15 @@ Each `http://schema.org/Dataset` and `http://schema.org/File` in a conforming cr
 |---|---|
 | `conformsTo` this profile on the Root Data Entity | MUST |
 | Contextual entity of type `Profile` for this profile | MUST |
-| Metadata validates against `mrco.shacl.ttl` | MUST |
+| Metadata validates against `crate.shacl.ttl` | MUST |
 | Snapshot of the Profile Crate via `distribution` | MAY |
 | Closure graph | MAY (at most one) |
-| Closure graph is a `File` in `hasPart`, typed `mrcp:ClosureGraph` | MUST, if present |
-| Closure graph validates against `mrco.shacl.ttl` | SHOULD, if present |
-| Closure graph covers all `https://infra.mrc.vliz.be/` resources used | SHOULD, if present |
-| Each Dataset/File typed as a `sosa:ObservationCollection` | MAY |
+| Closure graph is a `File` in `hasPart`, with `additionalType` `https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#ClosureGraph` | MUST, if present |
+| Closure graph validates against `crate.shacl.ttl` | SHOULD, if present |
+| Closure graph defines the referenced `https://infra.mrc.vliz.be/` sensors, procedures, and parameters | SHOULD, if present |
+| An ObservationCollection is also typed `schema:Dataset` or `schema:MediaObject` | MUST, if present |
+| An ObservationCollection declares conformance to a `prof:Profile` and has a `sosa:madeBySystem` value targeting a `sosa:System` | MUST, if present |
+| An ObservationCollection's `sosa:usedProcedure` values target `sosa:Procedure` | MUST, if present |
 
 ## 5. Versioning
 
@@ -127,4 +129,4 @@ The profile URI is versioned as `MAJOR.MINOR`. Patch versions of the Profile Cra
 
 
 ## 6. Release process
-When creating a minor release, the download URL for the .zip archive should be modified in the ro-crate-metadata.json
+When creating a minor release, the download URL for the .zip archive should be modified in the ro-crate-metadata.json.
