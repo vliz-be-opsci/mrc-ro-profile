@@ -9,6 +9,20 @@
     ns1:serialNumber "8301132" ;
     skos:notation "Septentrio_GNSSAsteRx" .
 
+<https://infra.mrc.vliz.be/id/sensor/123> a sosa:Sensor ;
+    rdfs:label "CTD sensor 123"@en ;
+    sosa:observes <https://infra.mrc.vliz.be/ns/parameter#Temperature>,
+        <https://infra.mrc.vliz.be/ns/parameter#Salinity> .
+
+<https://infra.mrc.vliz.be/id/procedure/ctd-cast-measurement> a sosa:Procedure ;
+    rdfs:label "CTD cast measurement"@en .
+
+<https://infra.mrc.vliz.be/ns/parameter#Temperature> a sosa:Property ;
+    rdfs:label "Temperature"@en .
+
+<https://infra.mrc.vliz.be/ns/parameter#Salinity> a sosa:Property ;
+    rdfs:label "Salinity"@en .
+
 <https://infra.mrc.vliz.be/ns/parameter#Latitude> a sosa:Property ;
     rdfs:label "Latitude Parameter"@en ;
     ns2:hasQuantityKind <http://qudt.org/vocab/quantitykind/Angle> ;

@@ -109,9 +109,11 @@ me:ObservationCollectionShape a sh:NodeShape ;
     sh:targetClass sosa:ObservationCollection ;
     sh:node me:ExecutionCollectionShape ;      # rdfs:subClassOf sosa:ExecutionCollection
     sh:node me:DatasetShape ;
-    # the three types of the dashed box
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Dataset ;
-                  sh:message "A sosa:ObservationCollection in the crate must also be typed schema:Dataset." ] ;
+    # A collection must also be typed as a Dataset or MediaObject.
+    sh:property [ sh:path rdf:type ;
+                  sh:qualifiedValueShape [ sh:in ( schema:Dataset schema:MediaObject ) ] ;
+                  sh:qualifiedMinCount 1 ;
+                  sh:message "A sosa:ObservationCollection in the crate must also be typed schema:Dataset or schema:MediaObject." ] ;
 
     # --dct:conformsTo--> profile:Profile
     sh:property [

@@ -5,7 +5,7 @@
             "madeBySensor": "http://www.w3.org/ns/sosa/madeBySensor",
             "madeBySystem": "http://www.w3.org/ns/sosa/madeBySystem",
             "ObservationCollection": "http://www.w3.org/ns/sosa/ObservationCollection",
-            "RdfDataset": "https://www.w3.org/TR/void/Dataset"
+            "RdfDataset": "http://rdfs.org/ns/void#Dataset"
         }
     ],
     "@graph": [
@@ -73,7 +73,7 @@
             "@id": "mrco.profile.vocab.ttl",
             "@type": "File",
             "name": "MRCO profile vocabulary",
-            "description": "Defines the ClosureGraph resource role and the properties used to describe it.",
+            "description": "Defines additional resource role(s) used in this profile.",
             "encodingFormat": "text/turtle",
             "sameAs": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab" },
             "contentUrl": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab"   
