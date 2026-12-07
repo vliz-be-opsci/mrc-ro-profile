@@ -5,7 +5,7 @@
 @prefix mrcprof: <https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/> .
 @prefix : <https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#> .
 
-mrcprf:vocab a owl:Ontology ;
+mrcprof:vocab a owl:Ontology ;
     rdfs:label "MRCO profile vocabulary"@en ;
     owl:versionIRI mrcprof:0.1\/vocab ;
     owl:versionInfo "0.1" .
