@@ -41,6 +41,7 @@ The Root Data Entity of a conforming crate:
 
 - MUST declare `conformsTo` with the profile URI given at the top of this document.
 - MAY declare conformance to further profiles. `conformsTo` is then an array.
+- MUST declare `prov:wasGeneratedBy` pointing to at least one `sosa:Deployment`.
 
 The crate MUST contain a contextual entity for the profile, with `@type` including `Profile`:
 
@@ -48,13 +49,19 @@ The crate MUST contain a contextual entity for the profile, with `@type` includi
 {
   "@id": "./",
   "@type": "Dataset",
-  "conformsTo": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1" }
+  "conformsTo": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1" },
+  "wasGeneratedBy": { "@id": "#deployment-1" }
 },
 {
   "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1",
   "@type": ["CreativeWork", "Profile"],
   "name": "VLIZ MRC RO Crate Profile",
   "version": "0.1.0"
+},
+{
+  "@id": "#deployment-1",
+  "@type": "Deployment",
+  "name": "September Test Deployment"
 }
 ```
 
@@ -115,6 +122,7 @@ A `sosa:ObservationCollection` is an optional additional type for a `schema:Data
 | Contextual entity of type `Profile` for this profile | MUST |
 | Metadata validates against `crate.shacl.ttl` | MUST |
 | Snapshot of the Profile Crate via `distribution` | MAY |
+| Root Data Entity `prov:wasGeneratedBy` points to a `sosa:Deployment` | MUST |
 | Closure graph | MAY (at most one) |
 | Closure graph is a `File` in `hasPart`, with `additionalType` `https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#ClosureGraph` | MUST, if present |
 | Closure graph validates against `crate.shacl.ttl` | SHOULD, if present |
