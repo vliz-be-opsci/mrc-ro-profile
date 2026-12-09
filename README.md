@@ -24,7 +24,7 @@ The Profile Crate gathers the following resources. Each is declared with a `Reso
 | Resource | Role | Purpose |
 |---|---|---|
 | `crate.shacl.ttl` | `constraints` | SHACL shapes. Every conforming crate MUST validate against them (see 3.3). |
-| `mrco.profile.vocab.ttl` | `vocabulary` | Vocabulary introduced by the profile itself, including the resource role `ClosureGraph` (see 3.4). |
+| `mrco.profile.vocab.ttl` | `vocabulary` | Vocabulary introduced by the profile itself, including the `hasClosureGraph` property (see 3.4). |
 
 
 ## 3. Requirements on conforming crates
@@ -84,20 +84,21 @@ A *closure graph* is an RDF file that describes the resources of the namespace `
 
 **Identification.** If present, the closure graph:
 
-- MUST be a data entity of type `File` that is referenced from the Root Data Entity using `hasPart`.
-- MUST declare `additionalType` with the value `https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#ClosureGraph` (the `ClosureGraph` resource role in the profile vocabulary).
+- MUST be referenced from the Root Data Entity using `hasClosureGraph`.
+- SHOULD also be listed in `hasPart` on the Root Data Entity.
+- MUST be a data entity of type `File`.
 - MUST declare `encodingFormat` for an RDF serialization, for example `text/turtle`.
 
 ```json
 {
   "@id": "./",
+  "hasClosureGraph": { "@id": "closure.ttl" },
   "hasPart": [ { "@id": "closure.ttl" } ]
 },
 {
   "@id": "closure.ttl",
   "@type": "File",
   "name": "Closure graph",
-  "additionalType": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#ClosureGraph" },
   "encodingFormat": "text/turtle"
 }
 ```
@@ -124,7 +125,9 @@ A `sosa:ObservationCollection` is an optional additional type for a `schema:Data
 | Snapshot of the Profile Crate via `distribution` | MAY |
 | Root Data Entity `prov:wasGeneratedBy` points to a `sosa:Deployment` | MUST |
 | Closure graph | MAY (at most one) |
-| Closure graph is a `File` in `hasPart`, with `additionalType` `https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#ClosureGraph` | MUST, if present |
+| Root Data Entity references the closure graph using `hasClosureGraph` | MUST, if present |
+| Closure graph is listed in the Root Data Entity's `hasPart` | SHOULD, if present |
+| Closure graph is a `File` with an RDF `encodingFormat` | MUST, if present |
 | Closure graph validates against `crate.shacl.ttl` | SHOULD, if present |
 | Closure graph defines the referenced `https://infra.mrc.vliz.be/` sensors, procedures, and parameters | SHOULD, if present |
 | An ObservationCollection is also typed `schema:Dataset` or `schema:MediaObject` | MUST, if present |

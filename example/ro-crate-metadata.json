@@ -20,7 +20,8 @@
       "startTime": { "@id": "sosa:startTime", "@type": "xsd:dateTime" },
       "endTime": { "@id": "sosa:endTime", "@type": "xsd:dateTime" },
       "deployedOnPlatform": "sosa:deployedOnPlatform",
-      "deployedSystem": "sosa:deployedSystem"
+      "deployedSystem": "sosa:deployedSystem",
+      "hasClosureGraph": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#hasClosureGraph"
     }
   ],
   "@graph": [
@@ -46,9 +47,7 @@
         { "@id": "observations.csv" },
         { "@id": "closure.ttl" }
       ],
-      "hasResource": [
-        { "@id": "#hasClosureGraph" }
-      ]   
+      "hasClosureGraph": { "@id": "closure.ttl" }
     },
     {
       "@id": "https://infra.mrc.vliz.be/id/deployment/deployment-1",
@@ -119,15 +118,7 @@
       ],
       "name": "Closure graph",
       "description": "Definitions of the https://infra.mrc.vliz.be/ sensors, procedures, and parameters referenced in this crate.",
-      "additionalType": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/vocab#ClosureGraph" },
       "encodingFormat": "text/turtle"
-    },
-    {
-      "@id": "#hasClosureGraph",
-      "@type": "ResourceDescriptor",
-      "hasRole": { "@id": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile#ClosureGraph" },
-      "hasArtifact": { "@id": "closure.ttl" },
-      "description": "Closure graph of the https://infra.mrc.vliz.be/ sensors, procedures, and parameters referred to in this crate."
     }
   ]
 }
